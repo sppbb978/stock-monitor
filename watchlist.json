@@ -73,7 +73,7 @@
       "sell_price": 1200.0,
       "sell_price_2": null,
       "notes": "1200/已出清",
-      "status": "active",
+      "status": "paused",
       "buy_notified": true,
       "sell_notified": false,
       "last_alerts": {
