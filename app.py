@@ -156,9 +156,13 @@ def github_secrets() -> tuple[str, str, str]:
 
 
 def github_settings() -> tuple[str, str, str]:
-    """取得 Secrets 中的 GitHub 設定；未設定時回傳空憑證。"""
+    """優先使用本次工作階段手動輸入的設定，否則讀取 Streamlit Secrets。"""
     secret_token, secret_repo, secret_branch = github_secrets()
-    return secret_token, secret_repo, secret_branch or "main"
+    return (
+        str(st.session_state.get("github_token_override") or secret_token).strip(),
+        str(st.session_state.get("github_repo_override") or secret_repo).strip(),
+        str(st.session_state.get("github_branch_override") or secret_branch or "main").strip(),
+    )
 
 
 def clean_stocks_for_github(stocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -214,11 +218,11 @@ def get_remote_watchlist() -> list[dict[str, Any]] | None:
         return None
 
 
-def sync_watchlist_to_github(stocks: list[dict[str, Any]]) -> None:
-    """將清單上傳至 GitHub；認證或連線異常時安靜略過。"""
+def sync_watchlist_to_github(stocks: list[dict[str, Any]]) -> tuple[bool, str]:
+    """將清單上傳至 GitHub，回報失敗原因供介面顯示。"""
     token, repo, branch = github_settings()
     if not token or not repo:
-        return None
+        return False, "尚未設定 GitHub Token 或 Repo。"
     try:
         url = f"https://api.github.com/repos/{repo}/contents/{GITHUB_WATCHLIST_PATH}"
         headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
@@ -238,10 +242,19 @@ def sync_watchlist_to_github(stocks: list[dict[str, Any]]) -> None:
             payload["sha"] = sha
         response = requests.put(url, headers=headers, json=payload, timeout=15)
         response.raise_for_status()
-        return None
-    except (requests.RequestException, ValueError):
-        # 本機清單已先儲存；部署期間的暫時 401／網路錯誤不干擾畫面操作。
-        return None
+        return True, ""
+    except requests.HTTPError as error:
+        response = error.response
+        detail = ""
+        if response is not None:
+            try:
+                detail = str(response.json().get("message", ""))
+            except ValueError:
+                detail = response.text[:300]
+            return False, f"GitHub API HTTP {response.status_code}: {detail or response.reason}"
+        return False, f"GitHub API 請求失敗：{error}"
+    except (requests.RequestException, ValueError) as error:
+        return False, f"GitHub 同步失敗：{error}"
 
 
 def load_watchlist() -> list[dict[str, Any]]:
@@ -285,7 +298,8 @@ def load_watchlist() -> list[dict[str, Any]]:
 def save_watchlist(stocks: list[dict[str, Any]]) -> None:
     """儲存清單到本地與 GitHub。"""
     save_json(WATCHLIST_FILE, {"stocks": stocks})
-    sync_watchlist_to_github(stocks)
+    ok, error = sync_watchlist_to_github(stocks)
+    st.session_state.github_last_sync_error = "" if ok else error
 
 
 def apply_table_action(stocks: list[dict[str, Any]], symbol: str, action: str) -> None:
@@ -685,11 +699,69 @@ with st.sidebar:
                 st.error(f"無法匯入備份：{error}")
 
         secret_token, secret_repo, secret_branch = github_secrets()
-        if secret_token and secret_repo:
-            st.success("已透過系統 Secrets 自動連線 GitHub。")
-            st.caption(f"同步目標：{secret_repo}（{secret_branch or 'main'}）。")
+        active_token, active_repo, active_branch = github_settings()
+        with st.form("github_connection_form"):
+            st.caption("可在此覆寫目前工作階段的 GitHub 連線；Token 留白時沿用系統 Secrets。")
+            github_token_input = st.text_input(
+                "GitHub Token（需有目標 Repo 的 Contents 讀寫權限）",
+                value="",
+                type="password",
+                placeholder="留白沿用已設定 Token；輸入新 Token 可覆寫",
+            )
+            github_repo_input = st.text_input(
+                "GitHub Repo（owner/repository）",
+                value=st.session_state.get("github_repo_override") or secret_repo,
+                placeholder="例如：username/stock-monitor",
+            )
+            github_branch_input = st.text_input(
+                "分支",
+                value=st.session_state.get("github_branch_override") or secret_branch or "main",
+            )
+            github_settings_saved = st.form_submit_button("套用 GitHub 設定")
+        if github_settings_saved:
+            if github_token_input.strip():
+                st.session_state.github_token_override = github_token_input.strip()
+            st.session_state.github_repo_override = github_repo_input.strip()
+            st.session_state.github_branch_override = github_branch_input.strip() or "main"
+            st.success("本次工作階段已套用 GitHub 設定。")
+            st.rerun()
+
+        active_token, active_repo, active_branch = github_settings()
+        if active_token and active_repo:
+            st.caption(f"目前目標：{active_repo}（{active_branch}）")
+            if st.button("檢查 GitHub Token／Repo／分支", use_container_width=True):
+                try:
+                    check = requests.get(
+                        f"https://api.github.com/repos/{active_repo}/branches/{active_branch}",
+                        headers={"Authorization": f"Bearer {active_token}", "Accept": "application/vnd.github+json"},
+                        timeout=15,
+                    )
+                    check.raise_for_status()
+                    st.success("Token、Repo 與分支有效，且可讀取分支。")
+                except requests.HTTPError as error:
+                    response = error.response
+                    try:
+                        detail = response.json().get("message", "") if response is not None else str(error)
+                    except ValueError:
+                        detail = response.text[:300] if response is not None else str(error)
+                    status = response.status_code if response is not None else "?"
+                    st.error(f"GitHub 檢查失敗（HTTP {status}）：{detail}")
+                except requests.RequestException as error:
+                    st.error(f"GitHub 連線失敗：{error}")
+            if st.button("🔄 手動上傳目前清單至 GitHub", use_container_width=True):
+                ok, error = sync_watchlist_to_github(stocks)
+                st.session_state.github_last_sync_error = "" if ok else error
+                if ok:
+                    st.success("監控清單已上傳至 GitHub。")
+                else:
+                    st.error(error)
+            last_sync_error = st.session_state.get("github_last_sync_error", "")
+            if last_sync_error:
+                st.warning(f"最近一次自動同步失敗：{last_sync_error}")
+            elif "github_last_sync_error" in st.session_state and not last_sync_error:
+                st.caption("最近一次清單同步成功。")
         else:
-            st.caption("尚未設定 GitHub Secrets；略過 GitHub 同步。本機清單仍會正常儲存。")
+            st.warning("尚未設定 GitHub Token 或 Repo；清單只儲存在目前執行環境。")
 
     with st.popover("⚙️ 系統設定", use_container_width=True):
         with st.form("system_settings_form"):
