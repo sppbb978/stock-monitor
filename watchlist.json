@@ -13,7 +13,8 @@
       "sell_notified": false,
       "last_alerts": {
         "buy": 1793849024.180486
-      }
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "4129.TWO",
@@ -28,7 +29,8 @@
       "sell_notified": false,
       "last_alerts": {
         "buy": 1793851201.078338
-      }
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "2327.TW",
@@ -44,7 +46,8 @@
       "last_alerts": {
         "buy": 1793850844.307493,
         "buy_2": 1793850844.307493
-      }
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "3211.TWO",
@@ -59,20 +62,22 @@
       "sell_notified": false,
       "last_alerts": {
         "buy": 1793849024.180486
-      }
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "3037.TW",
       "name": "欣興",
       "buy_price": 750,
       "buy_price_2": null,
-      "sell_price": null,
+      "sell_price": 1200.0,
       "sell_price_2": null,
       "notes": "1200/已出清",
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "3293.TWO",
@@ -85,7 +90,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "8916.TWO",
@@ -98,7 +104,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "1795.TW",
@@ -108,23 +115,29 @@
       "sell_price": 269,
       "sell_price_2": null,
       "notes": "",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "8046.TW",
       "name": "南電",
       "buy_price": 890,
       "buy_price_2": null,
-      "sell_price": null,
+      "sell_price": 1200.0,
       "sell_price_2": null,
       "notes": "1200/未購入已到價",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "6804.TWO",
@@ -134,10 +147,13 @@
       "sell_price": 20.1,
       "sell_price_2": null,
       "notes": "找機會重看或等出清",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "6570.TWO",
@@ -150,7 +166,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "6491.TW",
@@ -163,7 +180,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "3005.TW",
@@ -173,10 +191,13 @@
       "sell_price": 146,
       "sell_price_2": null,
       "notes": "",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "6274.TWO",
@@ -186,10 +207,13 @@
       "sell_price": 1580,
       "sell_price_2": null,
       "notes": "1580/到價出清",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "4576.TW",
@@ -202,7 +226,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "6245.TWO",
@@ -215,7 +240,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "8042.TWO",
@@ -228,7 +254,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "1101.TW",
@@ -241,7 +268,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "9802.TW",
@@ -256,7 +284,8 @@
       "sell_notified": false,
       "last_alerts": {
         "buy": 1793850844.307493
-      }
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "4958.TW",
@@ -269,7 +298,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "8109.TWO",
@@ -279,10 +309,13 @@
       "sell_price": 148.5,
       "sell_price_2": null,
       "notes": "到價可以減碼/分批落袋",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "2383.TW",
@@ -297,7 +330,8 @@
       "sell_notified": false,
       "last_alerts": {
         "buy": 1793849024.180486
-      }
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "3711.TW",
@@ -307,10 +341,13 @@
       "sell_price": null,
       "sell_price_2": null,
       "notes": "650/到價先相信AI出清，後面不貪",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
     },
     {
       "symbol": "9939.TW",
@@ -323,7 +360,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     },
     {
       "symbol": "2368.TW",
@@ -336,7 +374,8 @@
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {}
+      "last_alerts": {},
+      "notifications_enabled": true
     }
   ]
 }
