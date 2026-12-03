@@ -91,8 +91,10 @@
       "notes": "800/已出清",
       "status": "active",
       "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
+      "sell_notified": true,
+      "last_alerts": {
+        "sell": 1796260271.291067
+      },
       "notifications_enabled": true
     },
     {
