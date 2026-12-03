@@ -86,7 +86,7 @@
       "name": "鈊象",
       "buy_price": 634.5,
       "buy_price_2": null,
-      "sell_price": null,
+      "sell_price": 800.0,
       "sell_price_2": null,
       "notes": "800/已出清",
       "status": "active",
