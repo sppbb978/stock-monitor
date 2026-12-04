@@ -59,6 +59,7 @@ def init_config() -> dict[str, Any]:
         "line_channel_access_token": "",
         "line_user_id": "",
         "refresh_seconds": 60,
+        "monitoring_enabled": False,
     }
     saved_config = load_json(CONFIG_FILE, default_config)
     # 遷移舊設定：GitHub 憑證與 Repo 僅允許存在 Streamlit Secrets，不再寫入 config.json。
@@ -77,6 +78,9 @@ def init_config() -> dict[str, Any]:
         remote_refresh = get_remote_refresh_seconds()
         if remote_refresh in (30, 60, 180, 300, 600):
             st.session_state.config["refresh_seconds"] = remote_refresh
+        remote_monitoring = get_remote_monitoring_enabled()
+        if remote_monitoring is not None:
+            st.session_state.config["monitoring_enabled"] = remote_monitoring
         st.session_state.remote_settings_loaded = True
     return st.session_state.config
 
@@ -119,6 +123,27 @@ def get_remote_refresh_seconds() -> int | None:
         return None
 
 
+def get_remote_monitoring_enabled() -> bool | None:
+    """還原雲端部署重啟前最後一次的監控開關狀態。"""
+    token, repo, branch = github_settings()
+    if not token or not repo:
+        return None
+    try:
+        response = requests.get(
+            f"https://api.github.com/repos/{repo}/contents/{GITHUB_SETTINGS_PATH}",
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+            params={"ref": branch}, timeout=15,
+        )
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        payload = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
+        value = payload.get("monitoring_enabled")
+        return value if isinstance(value, bool) else None
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        return None
+
+
 def sync_refresh_seconds_to_github(refresh_seconds: int) -> bool:
     """將非敏感的重新整理頻率儲存至 GitHub，供其他電腦及雲端重啟還原。"""
     token, repo, branch = github_settings()
@@ -131,8 +156,45 @@ def sync_refresh_seconds_to_github(refresh_seconds: int) -> bool:
         sha = current.json().get("sha") if current.ok else None
         if not current.ok and current.status_code != 404:
             current.raise_for_status()
-        content = json.dumps({"refresh_seconds": refresh_seconds}, indent=2).encode("utf-8")
+        settings = {}
+        if current.ok:
+            try:
+                settings = json.loads(base64.b64decode(current.json().get("content", "")).decode("utf-8"))
+            except (ValueError, TypeError):
+                settings = {}
+        settings["refresh_seconds"] = refresh_seconds
+        content = json.dumps(settings, indent=2).encode("utf-8")
         payload = {"message": "chore: save refresh interval", "content": base64.b64encode(content).decode("ascii"), "branch": branch}
+        if sha:
+            payload["sha"] = sha
+        response = requests.put(url, headers=headers, json=payload, timeout=15)
+        response.raise_for_status()
+        return True
+    except (requests.RequestException, ValueError):
+        return False
+
+
+def sync_monitoring_enabled_to_github(enabled: bool) -> bool:
+    """同步監控開關，讓雲端重啟後仍沿用最後操作。"""
+    token, repo, branch = github_settings()
+    if not token or not repo:
+        return False
+    try:
+        url = f"https://api.github.com/repos/{repo}/contents/{GITHUB_SETTINGS_PATH}"
+        headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+        current = requests.get(url, headers=headers, params={"ref": branch}, timeout=15)
+        sha = current.json().get("sha") if current.ok else None
+        if not current.ok and current.status_code != 404:
+            current.raise_for_status()
+        settings = {}
+        if current.ok:
+            try:
+                settings = json.loads(base64.b64decode(current.json().get("content", "")).decode("utf-8"))
+            except (ValueError, TypeError):
+                settings = {}
+        settings["monitoring_enabled"] = enabled
+        content = json.dumps(settings, indent=2).encode("utf-8")
+        payload = {"message": "chore: save monitoring state", "content": base64.b64encode(content).decode("ascii"), "branch": branch}
         if sha:
             payload["sha"] = sha
         response = requests.put(url, headers=headers, json=payload, timeout=15)
@@ -155,11 +217,19 @@ def github_secrets() -> tuple[str, str, str]:
         return "", "", ""
 
 
+def normalize_github_token(token: str) -> str:
+    """接受直接貼上 Token 或帶 Bearer 前綴的格式。"""
+    value = token.strip().strip('"').strip("'").strip()
+    if value.lower().startswith("bearer "):
+        value = value[7:].strip()
+    return value
+
+
 def github_settings() -> tuple[str, str, str]:
     """優先使用本次工作階段手動輸入的設定，否則讀取 Streamlit Secrets。"""
     secret_token, secret_repo, secret_branch = github_secrets()
     return (
-        str(st.session_state.get("github_token_override") or secret_token).strip(),
+        normalize_github_token(str(st.session_state.get("github_token_override") or secret_token)),
         str(st.session_state.get("github_repo_override") or secret_repo).strip(),
         str(st.session_state.get("github_branch_override") or secret_branch or "main").strip(),
     )
@@ -189,7 +259,7 @@ def clean_stocks_for_github(stocks: list[dict[str, Any]]) -> list[dict[str, Any]
 
 def clear_widget_state():
     """徹底清除表格所有 Widget 的 Session State，防止舊 Key 污染新清單。"""
-    prefixes = ("buy_price_", "sell_price_", "notes_", "status_", "delete_", "move_")
+    prefixes = ("buy_price_", "sell_price_", "notes_", "status_", "archive_", "delete_", "move_")
     for key in list(st.session_state.keys()):
         if any(key.startswith(p) for p in prefixes):
             del st.session_state[key]
@@ -251,6 +321,10 @@ def sync_watchlist_to_github(stocks: list[dict[str, Any]]) -> tuple[bool, str]:
                 detail = str(response.json().get("message", ""))
             except ValueError:
                 detail = response.text[:300]
+            if response.status_code == 401:
+                return False, "GitHub 拒絕了 Token（401 Bad credentials）。Token 無效、已撤銷或已過期；Repo 名稱不會造成此 401。請建立新 Token 並在上方輸入後套用。"
+            if response.status_code == 404:
+                return False, f"找不到 Repo、分支或檔案（404）：{detail or response.reason}。請確認 owner/repository 與分支名稱。"
             return False, f"GitHub API HTTP {response.status_code}: {detail or response.reason}"
         return False, f"GitHub API 請求失敗：{error}"
     except (requests.RequestException, ValueError) as error:
@@ -304,7 +378,7 @@ def save_watchlist(stocks: list[dict[str, Any]]) -> None:
 
 def apply_table_action(stocks: list[dict[str, Any]], symbol: str, action: str) -> None:
     """處理原生操作按鈕，儲存成功後立即重繪清單。"""
-    if action not in {"toggle", "delete", "up", "down"}:
+    if action not in {"toggle", "archive", "unarchive", "delete", "up", "down"}:
         return
     index = next((i for i, stock in enumerate(stocks) if str(stock.get("symbol", "")).upper() == symbol), None)
     if index is None:
@@ -312,14 +386,34 @@ def apply_table_action(stocks: list[dict[str, Any]], symbol: str, action: str) -
 
     changed = False
     if action == "toggle":
-        stocks[index]["status"] = "paused" if stocks[index].get("status", "active") == "active" else "active"
+        old_status = stocks[index].get("status", "active")
+        stocks[index]["status"] = "paused" if old_status == "active" else "active"
+        item = stocks.pop(index)
+        if old_status == "active":
+            first_archived = next((i for i, stock in enumerate(stocks) if stock.get("status") == "archived"), len(stocks))
+            stocks.insert(first_archived, item)
+        else:
+            first_paused = next((i for i, stock in enumerate(stocks) if stock.get("status") == "paused"), len(stocks))
+            stocks.insert(first_paused, item)
+        changed = True
+    elif action == "archive":
+        stocks[index]["status"] = "archived"
+        item = stocks.pop(index)
+        stocks.append(item)
+        changed = True
+    elif action == "unarchive":
+        stocks[index]["status"] = "active"
+        item = stocks.pop(index)
+        first_archived = next((i for i, stock in enumerate(stocks) if stock.get("status") == "archived"), len(stocks))
+        stocks.insert(first_archived, item)
         changed = True
     elif action == "delete":
         stocks.pop(index)
         changed = True
     else:
         destination = index - 1 if action == "up" else index + 1
-        if 0 <= destination < len(stocks):
+        same_status = stocks[index].get("status", "active")
+        if 0 <= destination < len(stocks) and stocks[destination].get("status", "active") == same_status:
             stocks[index], stocks[destination] = stocks[destination], stocks[index]
             changed = True
 
@@ -498,7 +592,7 @@ def run_monitor(stocks: list[dict[str, Any]], config: dict[str, Any]) -> list[st
     now = time.time()
     notification_state_changed = False
 
-    # 「暫停」僅停用 LINE 通知；所有股票仍須更新報價與到價提示。
+    # 暫停與庫藏股票仍更新報價；庫藏股票不參與到價通知。
     active_symbols = [str(s.get("symbol", "")).upper() for s in stocks if s.get("symbol")]
 
     fetched_prices = fetch_latest_prices(active_symbols)
@@ -519,7 +613,8 @@ def run_monitor(stocks: list[dict[str, Any]], config: dict[str, Any]) -> list[st
         messages.append(f"🔹 {symbol}: {price:,.2f}")
 
         if stock.get("status", "active") != "active":
-            messages.append(f"🔕 {symbol}: LINE 通知已暫停")
+            state_label = "已移至庫藏區" if stock.get("status") == "archived" else "LINE 通知已暫停"
+            messages.append(f"🔕 {symbol}: {state_label}")
             continue
 
         # 新增標的只提供顏色提醒；舊標的每個目標價每日最多通知一次。
@@ -701,12 +796,17 @@ with st.sidebar:
         secret_token, secret_repo, secret_branch = github_secrets()
         active_token, active_repo, active_branch = github_settings()
         with st.form("github_connection_form"):
-            st.caption("可在此覆寫目前工作階段的 GitHub 連線；Token 留白時沿用系統 Secrets。")
+            st.caption("401 Bad credentials 代表 Token 無效或已撤銷；更新後按套用，再執行檢查與上傳。")
+            use_secret_token = st.checkbox(
+                "使用 Streamlit Secrets 中的 Token",
+                value=not bool(st.session_state.get("github_token_override")),
+            )
             github_token_input = st.text_input(
                 "GitHub Token（需有目標 Repo 的 Contents 讀寫權限）",
-                value="",
+                value=st.session_state.get("github_token_override", ""),
                 type="password",
-                placeholder="留白沿用已設定 Token；輸入新 Token 可覆寫",
+                placeholder="貼上新 Token（可含 Bearer 前綴）",
+                disabled=use_secret_token,
             )
             github_repo_input = st.text_input(
                 "GitHub Repo（owner/repository）",
@@ -719,8 +819,7 @@ with st.sidebar:
             )
             github_settings_saved = st.form_submit_button("套用 GitHub 設定")
         if github_settings_saved:
-            if github_token_input.strip():
-                st.session_state.github_token_override = github_token_input.strip()
+            st.session_state.github_token_override = "" if use_secret_token else normalize_github_token(github_token_input)
             st.session_state.github_repo_override = github_repo_input.strip()
             st.session_state.github_branch_override = github_branch_input.strip() or "main"
             st.success("本次工作階段已套用 GitHub 設定。")
@@ -745,7 +844,12 @@ with st.sidebar:
                     except ValueError:
                         detail = response.text[:300] if response is not None else str(error)
                     status = response.status_code if response is not None else "?"
-                    st.error(f"GitHub 檢查失敗（HTTP {status}）：{detail}")
+                    if status == 401:
+                        st.error("GitHub 回覆 401 Bad credentials：目前選用的 Token 無效、已撤銷或已過期。這不是 Repo 名稱錯誤；請貼上新 Token 並套用。")
+                    elif status == 404:
+                        st.error(f"GitHub 回覆 404：找不到 Repo 或分支，請檢查 owner/repository 與分支名稱。{detail}")
+                    else:
+                        st.error(f"GitHub 檢查失敗（HTTP {status}）：{detail}")
                 except requests.RequestException as error:
                     st.error(f"GitHub 連線失敗：{error}")
             if st.button("🔄 手動上傳目前清單至 GitHub", use_container_width=True):
@@ -832,9 +936,13 @@ with st.sidebar:
 refresh_seconds = int(config.get("refresh_seconds", 60))
 monitoring = st.toggle(
     f"啟動監控（每 {refresh_seconds // 60} 分鐘檢查一次）" if refresh_seconds >= 60 else f"啟動監控（每 {refresh_seconds} 秒檢查一次）",
-    value=True,
+    value=bool(config.get("monitoring_enabled", False)),
     key="monitoring",
 )
+if monitoring != bool(config.get("monitoring_enabled", False)):
+    config["monitoring_enabled"] = monitoring
+    save_json(CONFIG_FILE, config)
+    sync_monitoring_enabled_to_github(monitoring)
 
 st.subheader("監控清單")
 if not stocks:
@@ -879,12 +987,12 @@ else:
     header[8].markdown("**決策思維／進出場備註**")
     header[9].markdown("**操作**")
 
-    active_items = [(index, stock) for index, stock in enumerate(stocks) if stock.get("status", "active") == "active"]
+    active_items = [(index, stock) for index, stock in enumerate(stocks) if stock.get("status", "active") in ("active", "paused")]
     if sort_mode == "依代碼排序":
-        active_items.sort(key=lambda item: str(item[1].get("symbol", "")))
+        active_items.sort(key=lambda item: (item[1].get("status") == "paused", str(item[1].get("symbol", ""))))
 
     def render_stock_row(index: int, stock: dict[str, Any]) -> bool:
-        """顯示一列股票設定；暫停項目仍更新報價與到價提示，只停用 LINE 通知。"""
+        """顯示股票設定；暫停與庫藏股票仍更新報價，但不發送到價通知。"""
         row_changed = False
         columns = st.columns(column_widths, gap="small")
         symbol = str(stock.get("symbol", "-"))
@@ -973,27 +1081,31 @@ else:
             stock["notes"] = new_notes.strip()
             row_changed = True
 
-        is_paused = stock.get("status", "active") != "active"
-        action_columns = columns[9].columns(4, gap="small")
-        status_label = "啟用通知" if is_paused else "暫停通知"
-        status_help = "恢復 LINE 到價通知" if is_paused else "僅暫停 LINE 到價通知；股價與到價提示仍會更新"
+        status = stock.get("status", "active")
+        action_columns = columns[9].columns(5, gap="small")
+        status_label = "移出庫藏" if status == "archived" else ("啟用通知" if status == "paused" else "暫停通知")
+        status_help = "移回監控清單並啟用通知" if status == "archived" else ("恢復 LINE 到價通知" if status == "paused" else "暫停 LINE 通知並移到清單底部")
+        action = "unarchive" if status == "archived" else "toggle"
         if action_columns[0].button(status_label, key=f"status_{symbol}", help=status_help, use_container_width=True):
-            apply_table_action(stocks, symbol.upper(), "toggle")
-        if action_columns[1].button("刪除", key=f"delete_{symbol}", use_container_width=True):
+            apply_table_action(stocks, symbol.upper(), action)
+        if status != "archived":
+            if action_columns[1].button("庫藏", key=f"archive_{symbol}", help="移至庫藏區；繼續更新價格，不發送通知", use_container_width=True):
+                apply_table_action(stocks, symbol.upper(), "archive")
+        if action_columns[2].button("刪除", key=f"delete_{symbol}", use_container_width=True):
             apply_table_action(stocks, symbol.upper(), "delete")
-        if action_columns[2].button("↑", key=f"move_up_{symbol}", help="在手動排序中上移", use_container_width=True):
+        if action_columns[3].button("↑", key=f"move_up_{symbol}", help="在同狀態清單中上移", use_container_width=True):
             apply_table_action(stocks, symbol.upper(), "up")
-        if action_columns[3].button("↓", key=f"move_down_{symbol}", help="在手動排序中下移", use_container_width=True):
+        if action_columns[4].button("↓", key=f"move_down_{symbol}", help="在同狀態清單中下移", use_container_width=True):
             apply_table_action(stocks, symbol.upper(), "down")
         return row_changed
 
     for index, stock in active_items:
         watchlist_changed = render_stock_row(index, stock) or watchlist_changed
 
-    paused_items = [(index, stock) for index, stock in enumerate(stocks) if stock.get("status", "active") != "active"]
-    if paused_items:
-        with st.expander(f"🔕 已暫停 LINE 通知（{len(paused_items)}）", expanded=True):
-            for index, stock in paused_items:
+    archived_items = [(index, stock) for index, stock in enumerate(stocks) if stock.get("status") == "archived"]
+    if archived_items:
+        with st.expander(f"📦 庫藏區（{len(archived_items)}）", expanded=False):
+            for index, stock in archived_items:
                 watchlist_changed = render_stock_row(index, stock) or watchlist_changed
 
     if watchlist_changed:
