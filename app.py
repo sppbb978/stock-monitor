@@ -252,6 +252,9 @@ def clean_stocks_for_github(stocks: list[dict[str, Any]]) -> list[dict[str, Any]
             "sell_notified": s.get("sell_notified", False),
             "last_alerts": s.get("last_alerts", {}),
             "notifications_enabled": s.get("notifications_enabled", True),
+            # 保留上次報價，關閉監控或從 GitHub 還原時仍可顯示最後結果。
+            "last_price": s.get("last_price"),
+            "last_checked": s.get("last_checked"),
         }
         cleaned.append(item)
     return cleaned
@@ -603,6 +606,7 @@ def run_monitor(stocks: list[dict[str, Any]], config: dict[str, Any]) -> list[st
     user_ids = line_user_ids(config)
     now = time.time()
     notification_state_changed = False
+    quote_state_changed = False
 
     # 暫停與庫藏股票仍更新報價；庫藏股票不參與到價通知。
     active_symbols = [str(s.get("symbol", "")).upper() for s in stocks if s.get("symbol")]
@@ -620,8 +624,11 @@ def run_monitor(stocks: list[dict[str, Any]], config: dict[str, Any]) -> list[st
                 messages.append(f"⚪ {symbol}: 休市中或暫時無法取得即時價格")
             continue
 
-        stock["last_price"] = price
-        stock["last_checked"] = datetime.now(TAIPEI_TZ).strftime("%H:%M")
+        checked_at = datetime.now(TAIPEI_TZ).strftime("%H:%M")
+        if stock.get("last_price") != price or stock.get("last_checked") != checked_at:
+            stock["last_price"] = price
+            stock["last_checked"] = checked_at
+            quote_state_changed = True
         messages.append(f"🔹 {symbol}: {price:,.2f}")
 
         if stock.get("status", "active") != "active":
@@ -688,6 +695,9 @@ def run_monitor(stocks: list[dict[str, Any]], config: dict[str, Any]) -> list[st
 
     if notification_state_changed:
         save_watchlist(stocks)
+    elif quote_state_changed:
+        # 報價快取寫回本機，避免關閉監控或頁面重整後遺失；不因每次報價檢查推送 GitHub。
+        save_json(WATCHLIST_FILE, {"stocks": stocks})
 
     return messages
 
