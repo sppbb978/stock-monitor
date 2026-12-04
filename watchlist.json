@@ -99,22 +99,6 @@
       "notifications_enabled": true
     },
     {
-      "symbol": "2383.TW",
-      "name": "台光電",
-      "buy_price": 4300,
-      "buy_price_2": 2500,
-      "sell_price": null,
-      "sell_price_2": null,
-      "notes": "成本極低/基本不賣/除非競爭力消失or成長放緩",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793849024.180486
-      },
-      "notifications_enabled": true
-    },
-    {
       "symbol": "9939.TW",
       "name": "宏全",
       "buy_price": 112,
@@ -140,6 +124,22 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "2383.TW",
+      "name": "台光電",
+      "buy_price": 4300,
+      "buy_price_2": 2500,
+      "sell_price": null,
+      "sell_price_2": null,
+      "notes": "成本極低/基本不賣/除非競爭力消失or成長放緩",
+      "status": "paused",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1793849024.180486
+      },
       "notifications_enabled": true
     },
     {
