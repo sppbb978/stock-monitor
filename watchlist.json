@@ -1,100 +1,17 @@
 {
   "stocks": [
     {
-      "symbol": "2308.TW",
-      "name": "台達電",
-      "buy_price": 1585,
-      "buy_price_2": 826,
-      "sell_price": 2000,
-      "sell_price_2": null,
-      "notes": "入場價格不美/獲利有限/等恐慌",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793849024.180486
-      },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "4129.TWO",
-      "name": "聯合",
-      "buy_price": 79.8,
-      "buy_price_2": 65.7,
-      "sell_price": 84.0,
-      "sell_price_2": 117.0,
-      "notes": "試探買入 / 分批建倉",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793851201.078338
-      },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "2327.TW",
-      "name": "國巨*",
-      "buy_price": 528,
-      "buy_price_2": 424,
-      "sell_price": 1130,
+      "symbol": "1101.TW",
+      "name": "台泥",
+      "buy_price": 22.4,
+      "buy_price_2": 21.25,
+      "sell_price": 28.8,
       "sell_price_2": null,
       "notes": "",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793850844.307493,
-        "buy_2": 1793850844.307493
-      },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "3211.TWO",
-      "name": "順達",
-      "buy_price": 340,
-      "buy_price_2": 258,
-      "sell_price": 625,
-      "sell_price_2": null,
-      "notes": "AI伺服器BBU供應商/過度定價/等恐慌(已加碼1次)",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793849024.180486
-      },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "3037.TW",
-      "name": "欣興",
-      "buy_price": 750,
-      "buy_price_2": null,
-      "sell_price": 1200.0,
-      "sell_price_2": null,
-      "notes": "1200/已出清",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1796187720.268529
-      },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "3293.TWO",
-      "name": "鈊象",
-      "buy_price": 634.5,
-      "buy_price_2": null,
-      "sell_price": 800.0,
-      "sell_price_2": null,
-      "notes": "800/已出清",
-      "status": "paused",
+      "status": "active",
       "buy_notified": false,
-      "sell_notified": true,
-      "last_alerts": {
-        "sell": 1796260271.291067
-      },
+      "sell_notified": false,
+      "last_alerts": {},
       "notifications_enabled": true
     },
     {
@@ -109,54 +26,6 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "1795.TW",
-      "name": "美時",
-      "buy_price": 166.5,
-      "buy_price_2": null,
-      "sell_price": 269,
-      "sell_price_2": null,
-      "notes": "",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1796174176.5905035
-      },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "8046.TW",
-      "name": "南電",
-      "buy_price": 890,
-      "buy_price_2": null,
-      "sell_price": 1200.0,
-      "sell_price_2": null,
-      "notes": "1200/未購入已到價",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1796174176.5905035
-      },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "6804.TWO",
-      "name": "明係",
-      "buy_price": 15,
-      "buy_price_2": null,
-      "sell_price": 20.1,
-      "sell_price_2": null,
-      "notes": "找機會重看或等出清",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1796174176.5905035
-      },
       "notifications_enabled": true
     },
     {
@@ -185,6 +54,108 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "6245.TWO",
+      "name": "立端",
+      "buy_price": 74.8,
+      "buy_price_2": 61.6,
+      "sell_price": 99.0,
+      "sell_price_2": null,
+      "notes": "99/已出清/會配股等回檔買入",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "8042.TWO",
+      "name": "金山電",
+      "buy_price": 84,
+      "buy_price_2": 75,
+      "sell_price": 175,
+      "sell_price_2": null,
+      "notes": "",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "4958.TW",
+      "name": "臻鼎-KY",
+      "buy_price": 212.5,
+      "buy_price_2": 175,
+      "sell_price": 600,
+      "sell_price_2": null,
+      "notes": "",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "2383.TW",
+      "name": "台光電",
+      "buy_price": 4300,
+      "buy_price_2": 2500,
+      "sell_price": null,
+      "sell_price_2": null,
+      "notes": "成本極低/基本不賣/除非競爭力消失or成長放緩",
+      "status": "paused",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1793849024.180486
+      },
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "9939.TW",
+      "name": "宏全",
+      "buy_price": 112,
+      "buy_price_2": 91,
+      "sell_price": 130,
+      "sell_price_2": null,
+      "notes": "原料大漲，成本轉嫁注意終端銷量",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "2368.TW",
+      "name": "金像電",
+      "buy_price": 852,
+      "buy_price_2": 630,
+      "sell_price": 1022,
+      "sell_price_2": null,
+      "notes": "等待 / 分批佈局",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "8109.TWO",
+      "name": "博大",
+      "buy_price": 120.7,
+      "buy_price_2": 99.4,
+      "sell_price": 148.5,
+      "sell_price_2": null,
+      "notes": "到價可以減碼/分批落袋",
+      "status": "paused",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
       "notifications_enabled": true
     },
     {
@@ -220,61 +191,100 @@
       "notifications_enabled": true
     },
     {
-      "symbol": "4576.TW",
-      "name": "大銀微系統",
-      "buy_price": 136.8,
-      "buy_price_2": 105,
-      "sell_price": 250,
+      "symbol": "2308.TW",
+      "name": "台達電",
+      "buy_price": 1585,
+      "buy_price_2": 826,
+      "sell_price": 2000,
       "sell_price_2": null,
-      "notes": "250已出清/營收結構改變、市場估值已偏高",
+      "notes": "入場價格不美/獲利有限/等恐慌",
       "status": "paused",
-      "buy_notified": false,
-      "sell_notified": true,
+      "buy_notified": true,
+      "sell_notified": false,
       "last_alerts": {
-        "sell": 1796348943.914686
+        "buy": 1793849024.180486
       },
       "notifications_enabled": true
     },
     {
-      "symbol": "6245.TWO",
-      "name": "立端",
-      "buy_price": 74.8,
-      "buy_price_2": 61.6,
-      "sell_price": 99.0,
-      "sell_price_2": null,
-      "notes": "99/已出清/會配股等回檔買入",
-      "status": "active",
-      "buy_notified": false,
+      "symbol": "4129.TWO",
+      "name": "聯合",
+      "buy_price": 79.8,
+      "buy_price_2": 65.7,
+      "sell_price": 84.0,
+      "sell_price_2": 117.0,
+      "notes": "試探買入 / 分批建倉",
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {},
+      "last_alerts": {
+        "buy": 1793851201.078338
+      },
       "notifications_enabled": true
     },
     {
-      "symbol": "8042.TWO",
-      "name": "金山電",
-      "buy_price": 84,
-      "buy_price_2": 75,
-      "sell_price": 175,
+      "symbol": "3211.TWO",
+      "name": "順達",
+      "buy_price": 340,
+      "buy_price_2": 258,
+      "sell_price": 625,
       "sell_price_2": null,
-      "notes": "",
-      "status": "active",
-      "buy_notified": false,
+      "notes": "AI伺服器BBU供應商/過度定價/等恐慌(已加碼1次)",
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {},
+      "last_alerts": {
+        "buy": 1793849024.180486
+      },
       "notifications_enabled": true
     },
     {
-      "symbol": "1101.TW",
-      "name": "台泥",
-      "buy_price": 22.4,
-      "buy_price_2": 21.25,
-      "sell_price": 28.8,
+      "symbol": "2327.TW",
+      "name": "國巨*",
+      "buy_price": 528,
+      "buy_price_2": 424,
+      "sell_price": 1130,
       "sell_price_2": null,
       "notes": "",
-      "status": "active",
-      "buy_notified": false,
+      "status": "paused",
+      "buy_notified": true,
       "sell_notified": false,
-      "last_alerts": {},
+      "last_alerts": {
+        "buy": 1793850844.307493,
+        "buy_2": 1793850844.307493
+      },
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "1795.TW",
+      "name": "美時",
+      "buy_price": 166.5,
+      "buy_price_2": null,
+      "sell_price": 269,
+      "sell_price_2": null,
+      "notes": "",
+      "status": "paused",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "6804.TWO",
+      "name": "明係",
+      "buy_price": 15,
+      "buy_price_2": null,
+      "sell_price": 20.1,
+      "sell_price_2": null,
+      "notes": "找機會重看或等出清",
+      "status": "paused",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
       "notifications_enabled": true
     },
     {
@@ -294,28 +304,14 @@
       "notifications_enabled": true
     },
     {
-      "symbol": "4958.TW",
-      "name": "臻鼎-KY",
-      "buy_price": 212.5,
-      "buy_price_2": 175,
-      "sell_price": 600,
+      "symbol": "8046.TW",
+      "name": "南電",
+      "buy_price": 890,
+      "buy_price_2": null,
+      "sell_price": 1200.0,
       "sell_price_2": null,
-      "notes": "",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "8109.TWO",
-      "name": "博大",
-      "buy_price": 120.7,
-      "buy_price_2": 99.4,
-      "sell_price": 148.5,
-      "sell_price_2": null,
-      "notes": "到價可以減碼/分批落袋",
-      "status": "paused",
+      "notes": "1200/未購入已到價",
+      "status": "archived",
       "buy_notified": true,
       "sell_notified": false,
       "last_alerts": {
@@ -324,18 +320,50 @@
       "notifications_enabled": true
     },
     {
-      "symbol": "2383.TW",
-      "name": "台光電",
-      "buy_price": 4300,
-      "buy_price_2": 2500,
-      "sell_price": null,
+      "symbol": "3037.TW",
+      "name": "欣興",
+      "buy_price": 750,
+      "buy_price_2": null,
+      "sell_price": 1200.0,
       "sell_price_2": null,
-      "notes": "成本極低/基本不賣/除非競爭力消失or成長放緩",
-      "status": "paused",
+      "notes": "1200/已出清",
+      "status": "archived",
       "buy_notified": true,
       "sell_notified": false,
       "last_alerts": {
-        "buy": 1793849024.180486
+        "buy": 1796187720.268529
+      },
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "3293.TWO",
+      "name": "鈊象",
+      "buy_price": 634.5,
+      "buy_price_2": null,
+      "sell_price": 800.0,
+      "sell_price_2": null,
+      "notes": "800/已出清",
+      "status": "archived",
+      "buy_notified": false,
+      "sell_notified": true,
+      "last_alerts": {
+        "sell": 1796260271.291067
+      },
+      "notifications_enabled": true
+    },
+    {
+      "symbol": "4576.TW",
+      "name": "大銀微系統",
+      "buy_price": 136.8,
+      "buy_price_2": 105,
+      "sell_price": 250,
+      "sell_price_2": null,
+      "notes": "250已出清/營收結構改變、市場估值已偏高",
+      "status": "archived",
+      "buy_notified": false,
+      "sell_notified": true,
+      "last_alerts": {
+        "sell": 1796348943.914686
       },
       "notifications_enabled": true
     },
@@ -347,40 +375,12 @@
       "sell_price": 650.0,
       "sell_price_2": null,
       "notes": "650/到價先相信AI出清，後面不貪",
-      "status": "paused",
+      "status": "archived",
       "buy_notified": true,
       "sell_notified": false,
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "9939.TW",
-      "name": "宏全",
-      "buy_price": 112,
-      "buy_price_2": 91,
-      "sell_price": 130,
-      "sell_price_2": null,
-      "notes": "原料大漲，成本轉嫁注意終端銷量",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "2368.TW",
-      "name": "金像電",
-      "buy_price": 852,
-      "buy_price_2": 630,
-      "sell_price": 1022,
-      "sell_price_2": null,
-      "notes": "等待 / 分批佈局",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
       "notifications_enabled": true
     }
   ]

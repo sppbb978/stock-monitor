@@ -376,6 +376,12 @@ def save_watchlist(stocks: list[dict[str, Any]]) -> None:
     st.session_state.github_last_sync_error = "" if ok else error
 
 
+def sort_watchlist_by_status(stocks: list[dict[str, Any]]) -> None:
+    """維持啟用、暫停、庫藏三組順序，組內保留手動排序。"""
+    status_order = {"active": 0, "paused": 1, "archived": 2}
+    stocks.sort(key=lambda stock: status_order.get(stock.get("status", "active"), 0))
+
+
 def apply_table_action(stocks: list[dict[str, Any]], symbol: str, action: str) -> None:
     """處理原生操作按鈕，儲存成功後立即重繪清單。"""
     if action not in {"toggle", "archive", "unarchive", "delete", "up", "down"}:
@@ -418,6 +424,7 @@ def apply_table_action(stocks: list[dict[str, Any]], symbol: str, action: str) -
             changed = True
 
     if changed:
+        sort_watchlist_by_status(stocks)
         save_watchlist(stocks)
         st.rerun()
 
@@ -447,6 +454,11 @@ def normalize_stock_symbol(raw_symbol: str) -> str:
         return taiwan_yfinance_symbol(matched_stocks[0].code)
 
     return symbol
+
+
+def display_stock_symbol(symbol: str) -> str:
+    """畫面與通知僅顯示股票代碼，隱藏 yfinance 市場後綴。"""
+    return re.sub(r"\.(?:TW|TWO)$", "", symbol, flags=re.IGNORECASE)
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
@@ -648,7 +660,8 @@ def run_monitor(stocks: list[dict[str, Any]], config: dict[str, Any]) -> list[st
                 "第 1 批買入" if alert_type == "buy" else ("第 2 批賣出" if alert_type == "sell_2" else "第 1 批賣出")
             )
             # 與既有 LINE 推播格式一致：名稱優先、代碼置於括號，並附上操作備註。
-            stock_label = f"{stock_name} ({symbol})" if stock_name else symbol
+            display_symbol = display_stock_symbol(symbol)
+            stock_label = f"{stock_name} ({display_symbol})" if stock_name else display_symbol
             text_lines = [
                 f"📈 {stock_label} 已觸發{verb}價提醒",
                 f"目前價格：{price:,.2f}",
@@ -726,6 +739,7 @@ st.caption("到價 LINE 提醒與即時價格對照")
 
 config = init_config()
 stocks = load_watchlist()
+sort_watchlist_by_status(stocks)
 
 with st.sidebar:
     st.header("新增股票")
@@ -799,7 +813,7 @@ with st.sidebar:
             st.caption("401 Bad credentials 代表 Token 無效或已撤銷；更新後按套用，再執行檢查與上傳。")
             use_secret_token = st.checkbox(
                 "使用 Streamlit Secrets 中的 Token",
-                value=not bool(st.session_state.get("github_token_override")),
+                value=False,
             )
             github_token_input = st.text_input(
                 "GitHub Token（需有目標 Repo 的 Contents 讀寫權限）",
@@ -996,7 +1010,7 @@ else:
         row_changed = False
         columns = st.columns(column_widths, gap="small")
         symbol = str(stock.get("symbol", "-"))
-        columns[0].write(symbol)
+        columns[0].write(display_stock_symbol(symbol))
 
         name = stock.get("name")
         if not name:
