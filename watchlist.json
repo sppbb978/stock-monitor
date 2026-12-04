@@ -226,11 +226,13 @@
       "buy_price_2": 105,
       "sell_price": 250,
       "sell_price_2": null,
-      "notes": "營收結構改變、市場估值已偏高",
-      "status": "active",
+      "notes": "250已出清/營收結構改變、市場估值已偏高",
+      "status": "paused",
       "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
+      "sell_notified": true,
+      "last_alerts": {
+        "sell": 1796348943.914686
+      },
       "notifications_enabled": true
     },
     {
