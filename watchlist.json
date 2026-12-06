@@ -12,7 +12,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "8916.TWO",
@@ -26,7 +28,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "6570.TWO",
@@ -40,7 +44,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "6491.TW",
@@ -54,7 +60,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "6245.TWO",
@@ -68,7 +76,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "8042.TWO",
@@ -82,7 +92,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "4958.TW",
@@ -96,23 +108,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
-    },
-    {
-      "symbol": "2383.TW",
-      "name": "台光電",
-      "buy_price": 4300,
-      "buy_price_2": 2500,
-      "sell_price": null,
-      "sell_price_2": null,
-      "notes": "成本極低/基本不賣/除非競爭力消失or成長放緩",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793849024.180486
-      },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "9939.TW",
@@ -126,7 +124,9 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "2368.TW",
@@ -140,7 +140,25 @@
       "buy_notified": false,
       "sell_notified": false,
       "last_alerts": {},
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
+    },
+    {
+      "symbol": "1513.TW",
+      "name": "中興電",
+      "buy_price": 100.0,
+      "buy_price_2": 88.0,
+      "sell_price": 148.0,
+      "sell_price_2": 164.0,
+      "notes": "健康/觀察/等待 148可先賣一半",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "8109.TWO",
@@ -156,7 +174,9 @@
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "3005.TW",
@@ -172,7 +192,9 @@
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "6274.TWO",
@@ -188,7 +210,9 @@
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "2308.TW",
@@ -204,7 +228,9 @@
       "last_alerts": {
         "buy": 1793849024.180486
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "4129.TWO",
@@ -220,7 +246,9 @@
       "last_alerts": {
         "buy": 1793851201.078338
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "3211.TWO",
@@ -236,7 +264,9 @@
       "last_alerts": {
         "buy": 1793849024.180486
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "2327.TW",
@@ -253,7 +283,9 @@
         "buy": 1793850844.307493,
         "buy_2": 1793850844.307493
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "1795.TW",
@@ -269,7 +301,9 @@
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "6804.TWO",
@@ -285,7 +319,9 @@
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "9802.TW",
@@ -301,7 +337,9 @@
       "last_alerts": {
         "buy": 1793850844.307493
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "8046.TW",
@@ -317,7 +355,9 @@
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "3037.TW",
@@ -333,7 +373,9 @@
       "last_alerts": {
         "buy": 1796187720.268529
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "3293.TWO",
@@ -349,7 +391,9 @@
       "last_alerts": {
         "sell": 1796260271.291067
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "4576.TW",
@@ -365,7 +409,9 @@
       "last_alerts": {
         "sell": 1796348943.914686
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     },
     {
       "symbol": "3711.TW",
@@ -381,7 +427,27 @@
       "last_alerts": {
         "buy": 1796174176.5905035
       },
-      "notifications_enabled": true
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
+    },
+    {
+      "symbol": "2383.TW",
+      "name": "台光電",
+      "buy_price": 4300,
+      "buy_price_2": 2500,
+      "sell_price": null,
+      "sell_price_2": null,
+      "notes": "成本極低/基本不賣/除非競爭力消失or成長放緩",
+      "status": "archived",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1793849024.180486
+      },
+      "notifications_enabled": true,
+      "last_price": null,
+      "last_checked": null
     }
   ]
 }
