@@ -145,6 +145,22 @@
       "last_checked": "16:26"
     },
     {
+      "symbol": "2729.TWO",
+      "name": "瓦城",
+      "buy_price": 55.0,
+      "buy_price_2": null,
+      "sell_price": 79.0,
+      "sell_price_2": null,
+      "notes": "低天花板】建議賣出",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
+    },
+    {
       "symbol": "8109.TWO",
       "name": "博大",
       "buy_price": 120.7,
@@ -443,22 +459,6 @@
       "notifications_enabled": true,
       "last_price": 4465.0,
       "last_checked": "16:26"
-    },
-    {
-      "symbol": "2729.TWO",
-      "name": "瓦城",
-      "buy_price": 55.0,
-      "buy_price_2": null,
-      "sell_price": 79.0,
-      "sell_price_2": null,
-      "notes": "低天花板】建議賣出",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
     }
   ]
 }
