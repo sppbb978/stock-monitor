@@ -253,17 +253,15 @@
     {
       "symbol": "3211.TWO",
       "name": "順達",
-      "buy_price": 340,
-      "buy_price_2": 258,
+      "buy_price": 204.0,
+      "buy_price_2": 168.0,
       "sell_price": 288.0,
       "sell_price_2": null,
       "notes": "AI伺服器BBU供應商/過度定價/等恐慌(已加碼1次)",
       "status": "paused",
-      "buy_notified": true,
+      "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793849024.180486
-      },
+      "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 200.0,
       "last_checked": "16:26"
