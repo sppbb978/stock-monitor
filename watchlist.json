@@ -13,8 +13,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 24.700000762939453,
+      "last_checked": "16:26"
     },
     {
       "symbol": "8916.TWO",
@@ -29,8 +29,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 37.900001525878906,
+      "last_checked": "16:26"
     },
     {
       "symbol": "6570.TWO",
@@ -45,8 +45,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 41.099998474121094,
+      "last_checked": "16:26"
     },
     {
       "symbol": "6491.TW",
@@ -61,8 +61,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 372.5,
+      "last_checked": "16:26"
     },
     {
       "symbol": "6245.TWO",
@@ -77,8 +77,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 97.4000015258789,
+      "last_checked": "16:26"
     },
     {
       "symbol": "8042.TWO",
@@ -93,8 +93,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 90.80000305175781,
+      "last_checked": "16:26"
     },
     {
       "symbol": "4958.TW",
@@ -109,8 +109,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 402.5,
+      "last_checked": "16:26"
     },
     {
       "symbol": "9939.TW",
@@ -125,8 +125,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 123.5,
+      "last_checked": "16:26"
     },
     {
       "symbol": "2368.TW",
@@ -141,8 +141,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 869.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "1513.TW",
@@ -157,8 +157,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 138.5,
+      "last_checked": "16:26"
     },
     {
       "symbol": "8109.TWO",
@@ -175,8 +175,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 125.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "3005.TW",
@@ -193,8 +193,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 99.4000015258789,
+      "last_checked": "16:26"
     },
     {
       "symbol": "6274.TWO",
@@ -211,8 +211,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 830.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "2308.TW",
@@ -229,8 +229,8 @@
         "buy": 1793849024.180486
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 1200.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "4129.TWO",
@@ -247,15 +247,15 @@
         "buy": 1793851201.078338
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 67.4000015258789,
+      "last_checked": "16:26"
     },
     {
       "symbol": "3211.TWO",
       "name": "順達",
       "buy_price": 340,
       "buy_price_2": 258,
-      "sell_price": 625,
+      "sell_price": 288.0,
       "sell_price_2": null,
       "notes": "AI伺服器BBU供應商/過度定價/等恐慌(已加碼1次)",
       "status": "paused",
@@ -265,8 +265,8 @@
         "buy": 1793849024.180486
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 200.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "2327.TW",
@@ -284,8 +284,8 @@
         "buy_2": 1793850844.307493
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 383.5,
+      "last_checked": "16:26"
     },
     {
       "symbol": "1795.TW",
@@ -302,8 +302,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 105.5,
+      "last_checked": "16:26"
     },
     {
       "symbol": "6804.TWO",
@@ -320,8 +320,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 13.699999809265137,
+      "last_checked": "16:26"
     },
     {
       "symbol": "9802.TW",
@@ -338,8 +338,8 @@
         "buy": 1793850844.307493
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 56.400001525878906,
+      "last_checked": "16:26"
     },
     {
       "symbol": "8046.TW",
@@ -356,8 +356,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 750.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "3037.TW",
@@ -374,8 +374,8 @@
         "buy": 1796187720.268529
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 788.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "3293.TWO",
@@ -392,8 +392,8 @@
         "sell": 1796260271.291067
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 798.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "4576.TW",
@@ -410,8 +410,8 @@
         "sell": 1796348943.914686
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 236.5,
+      "last_checked": "16:26"
     },
     {
       "symbol": "3711.TW",
@@ -428,8 +428,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 582.0,
+      "last_checked": "16:26"
     },
     {
       "symbol": "2383.TW",
@@ -446,8 +446,8 @@
         "buy": 1793849024.180486
       },
       "notifications_enabled": true,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 4465.0,
+      "last_checked": "16:26"
     }
   ]
 }
