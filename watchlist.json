@@ -272,7 +272,7 @@
       "buy_price": 528,
       "buy_price_2": 304.0,
       "sell_price": 1130,
-      "sell_price_2": null,
+      "sell_price_2": 1130.0,
       "notes": "",
       "status": "paused",
       "buy_notified": true,
