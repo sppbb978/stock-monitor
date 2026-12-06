@@ -269,17 +269,15 @@
     {
       "symbol": "2327.TW",
       "name": "國巨*",
-      "buy_price": 528,
+      "buy_price": 435.0,
       "buy_price_2": 304.0,
       "sell_price": 730.0,
       "sell_price_2": 1130.0,
       "notes": "",
       "status": "paused",
-      "buy_notified": true,
+      "buy_notified": false,
       "sell_notified": false,
-      "last_alerts": {
-        "buy": 1793850844.307493
-      },
+      "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 383.5,
       "last_checked": "16:26"
