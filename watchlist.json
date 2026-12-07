@@ -149,24 +149,6 @@
       "last_checked": "13:11"
     },
     {
-      "symbol": "6274.TWO",
-      "name": "台燿",
-      "buy_price": 977,
-      "buy_price_2": 805,
-      "sell_price": 1580,
-      "sell_price_2": null,
-      "notes": "1580/到價出清",
-      "status": "paused",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1796174176.5905035
-      },
-      "notifications_enabled": true,
-      "last_price": 746.0,
-      "last_checked": "13:11"
-    },
-    {
       "symbol": "2308.TW",
       "name": "台達電",
       "buy_price": 1585,
@@ -462,6 +444,24 @@
       },
       "notifications_enabled": true,
       "last_price": 4045.0,
+      "last_checked": "13:11"
+    },
+    {
+      "symbol": "6274.TWO",
+      "name": "台燿",
+      "buy_price": 977,
+      "buy_price_2": 805,
+      "sell_price": 1580,
+      "sell_price_2": null,
+      "notes": "1580/到價出清",
+      "status": "archived",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1796174176.5905035
+      },
+      "notifications_enabled": true,
+      "last_price": 746.0,
       "last_checked": "13:11"
     }
   ]
