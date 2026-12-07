@@ -97,24 +97,6 @@
       "last_checked": "13:11"
     },
     {
-      "symbol": "2368.TW",
-      "name": "金像電",
-      "buy_price": 852,
-      "buy_price_2": 630,
-      "sell_price": 1022,
-      "sell_price_2": null,
-      "notes": "等待 / 分批佈局",
-      "status": "active",
-      "buy_notified": true,
-      "sell_notified": false,
-      "last_alerts": {
-        "buy": 1796620311.6165183
-      },
-      "notifications_enabled": true,
-      "last_price": 782.0,
-      "last_checked": "13:11"
-    },
-    {
       "symbol": "1513.TW",
       "name": "中興電",
       "buy_price": 100.0,
@@ -128,22 +110,6 @@
       "last_alerts": {},
       "notifications_enabled": false,
       "last_price": 134.5,
-      "last_checked": "13:11"
-    },
-    {
-      "symbol": "2729.TWO",
-      "name": "瓦城",
-      "buy_price": 55.0,
-      "buy_price_2": null,
-      "sell_price": 94.0,
-      "sell_price_2": null,
-      "notes": "低天花板】建議賣出",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": false,
-      "last_price": 133.5,
       "last_checked": "13:11"
     },
     {
@@ -354,6 +320,40 @@
       },
       "notifications_enabled": true,
       "last_price": 81.9000015258789,
+      "last_checked": "13:11"
+    },
+    {
+      "symbol": "2368.TW",
+      "name": "金像電",
+      "buy_price": 852,
+      "buy_price_2": 630,
+      "sell_price": 1022,
+      "sell_price_2": null,
+      "notes": "等待 / 分批佈局",
+      "status": "paused",
+      "buy_notified": true,
+      "sell_notified": false,
+      "last_alerts": {
+        "buy": 1796620311.6165183
+      },
+      "notifications_enabled": true,
+      "last_price": 782.0,
+      "last_checked": "13:11"
+    },
+    {
+      "symbol": "2729.TWO",
+      "name": "瓦城",
+      "buy_price": 55.0,
+      "buy_price_2": null,
+      "sell_price": 94.0,
+      "sell_price_2": null,
+      "notes": "低天花板】建議賣出",
+      "status": "paused",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": 133.5,
       "last_checked": "13:11"
     },
     {
