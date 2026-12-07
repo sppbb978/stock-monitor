@@ -1107,7 +1107,7 @@ else:
 
         status = stock.get("status", "active")
         action_columns = columns[9].columns(5, gap="small")
-        status_label = "移出庫藏" if status == "archived" else ("啟用通知" if status == "paused" else "暫停通知")
+        status_label = "移出庫藏" if status == "archived" else ("🔕" if status == "paused" else "🔔")
         status_help = "移回監控清單並啟用通知" if status == "archived" else ("恢復 LINE 到價通知" if status == "paused" else "暫停 LINE 通知並移到清單底部")
         action = "unarchive" if status == "archived" else "toggle"
         if action_columns[0].button(status_label, key=f"status_{symbol}", help=status_help, use_container_width=True):
@@ -1123,7 +1123,11 @@ else:
             apply_table_action(stocks, symbol.upper(), "down")
         return row_changed
 
+    paused_divider_shown = False
     for index, stock in active_items:
+        if stock.get("status", "active") == "paused" and not paused_divider_shown:
+            st.divider()
+            paused_divider_shown = True
         watchlist_changed = render_stock_row(index, stock) or watchlist_changed
 
     archived_items = [(index, stock) for index, stock in enumerate(stocks) if stock.get("status") == "archived"]
