@@ -479,6 +479,22 @@
       "notifications_enabled": true,
       "last_price": 567.0,
       "last_checked": "21:45"
+    },
+    {
+      "symbol": "4763.TW",
+      "name": "材料*-KY",
+      "buy_price": 28.0,
+      "buy_price_2": 24.0,
+      "sell_price": null,
+      "sell_price_2": null,
+      "notes": "",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
     }
   ]
 }
