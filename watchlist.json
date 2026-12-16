@@ -495,6 +495,22 @@
       "notifications_enabled": true,
       "last_price": 567.0,
       "last_checked": "21:45"
+    },
+    {
+      "symbol": "6235.TW",
+      "name": "華孚",
+      "buy_price": 22.8,
+      "buy_price_2": 18.8,
+      "sell_price": 26.8,
+      "sell_price_2": 45.5,
+      "notes": "緊盯 2027Q1~Q2 季報之「存銷比是否跌破 0.85 倍」 以及 「單季毛利率是否止跌回升至 25% 以上」。只要這兩個數字出現拐點，即便股價屆時在 23~25 元之間，也是比現在更安全的進場時機。",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
     }
   ]
 }
