@@ -13,8 +13,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 22.950000762939453,
-      "last_checked": "21:45"
+      "last_price": 23.700000762939453,
+      "last_checked": "09:47"
     },
     {
       "symbol": "8916.TWO",
@@ -29,8 +29,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 38.900001525878906,
-      "last_checked": "21:45"
+      "last_price": 38.45000076293945,
+      "last_checked": "09:47"
     },
     {
       "symbol": "6570.TWO",
@@ -45,8 +45,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 44.0,
-      "last_checked": "21:45"
+      "last_price": 45.54999923706055,
+      "last_checked": "09:47"
     },
     {
       "symbol": "6491.TW",
@@ -61,8 +61,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 363.0,
-      "last_checked": "21:45"
+      "last_price": 380.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "4958.TW",
@@ -77,24 +77,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 286.5,
-      "last_checked": "21:45"
-    },
-    {
-      "symbol": "9939.TW",
-      "name": "宏全",
-      "buy_price": 112,
-      "buy_price_2": 91,
-      "sell_price": 130,
-      "sell_price_2": null,
-      "notes": "原料大漲，成本轉嫁注意終端銷量",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": true,
-      "last_price": 123.0,
-      "last_checked": "21:45"
+      "last_price": 270.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "1513.TW",
@@ -109,8 +93,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": false,
-      "last_price": 136.0,
-      "last_checked": "21:45"
+      "last_price": 139.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "8109.TWO",
@@ -127,8 +111,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": 122.5,
-      "last_checked": "21:45"
+      "last_price": 129.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "2327.TW",
@@ -143,8 +127,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 336.5,
-      "last_checked": "21:45"
+      "last_price": 333.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "2313.TW",
@@ -159,8 +143,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": false,
-      "last_price": 175.0,
-      "last_checked": "21:45"
+      "last_price": 174.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "4763.TW",
@@ -175,8 +159,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 33.29999923706055,
+      "last_checked": "09:47"
     },
     {
       "symbol": "3005.TW",
@@ -193,8 +177,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": 106.0,
-      "last_checked": "21:45"
+      "last_price": 120.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "2308.TW",
@@ -211,8 +195,8 @@
         "buy": 1793849024.180486
       },
       "notifications_enabled": true,
-      "last_price": 976.0,
-      "last_checked": "21:45"
+      "last_price": 1030.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "4129.TWO",
@@ -229,8 +213,8 @@
         "buy": 1793851201.078338
       },
       "notifications_enabled": true,
-      "last_price": 70.30000305175781,
-      "last_checked": "21:45"
+      "last_price": 70.0999984741211,
+      "last_checked": "09:47"
     },
     {
       "symbol": "3211.TWO",
@@ -245,8 +229,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 159.0,
-      "last_checked": "21:45"
+      "last_price": 154.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "1795.TW",
@@ -263,8 +247,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": 151.0,
-      "last_checked": "21:45"
+      "last_price": 184.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "6804.TWO",
@@ -281,8 +265,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": 14.5,
-      "last_checked": "21:45"
+      "last_price": 15.649999618530273,
+      "last_checked": "09:47"
     },
     {
       "symbol": "9802.TW",
@@ -299,8 +283,8 @@
         "buy": 1793850844.307493
       },
       "notifications_enabled": true,
-      "last_price": 56.099998474121094,
-      "last_checked": "21:45"
+      "last_price": 65.0999984741211,
+      "last_checked": "09:47"
     },
     {
       "symbol": "6245.TWO",
@@ -315,8 +299,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": true,
-      "last_price": 119.0,
-      "last_checked": "21:45"
+      "last_price": 153.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "8042.TWO",
@@ -333,8 +317,8 @@
         "buy": 1796620311.6165183
       },
       "notifications_enabled": true,
-      "last_price": 73.5,
-      "last_checked": "21:45"
+      "last_price": 74.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "2368.TW",
@@ -351,8 +335,8 @@
         "buy": 1796620311.6165183
       },
       "notifications_enabled": true,
-      "last_price": 654.0,
-      "last_checked": "21:45"
+      "last_price": 617.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "2729.TWO",
@@ -367,8 +351,42 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": false,
-      "last_price": 122.0,
-      "last_checked": "21:45"
+      "last_price": 122.5,
+      "last_checked": "09:47"
+    },
+    {
+      "symbol": "9939.TW",
+      "name": "宏全",
+      "buy_price": 112,
+      "buy_price_2": 91,
+      "sell_price": 130,
+      "sell_price_2": null,
+      "notes": "原料大漲，成本轉嫁注意終端銷量",
+      "status": "paused",
+      "buy_notified": false,
+      "sell_notified": true,
+      "last_alerts": {
+        "sell": 1797990386.8872085
+      },
+      "notifications_enabled": true,
+      "last_price": 136.0,
+      "last_checked": "09:47"
+    },
+    {
+      "symbol": "6235.TW",
+      "name": "華孚",
+      "buy_price": 22.8,
+      "buy_price_2": 18.8,
+      "sell_price": 26.8,
+      "sell_price_2": 45.5,
+      "notes": "緊盯 2027Q1~Q2 季報之「存銷比是否跌破 0.85 倍」 以及 「單季毛利率是否止跌回升至 25% 以上」。只要這兩個數字出現拐點，即便股價屆時在 23~25 元之間，也是比現在更安全的進場時機。",
+      "status": "paused",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": 28.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "8046.TW",
@@ -385,8 +403,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": 504.0,
-      "last_checked": "21:45"
+      "last_price": 463.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "3037.TW",
@@ -403,8 +421,8 @@
         "buy": 1796187720.268529
       },
       "notifications_enabled": true,
-      "last_price": 599.0,
-      "last_checked": "21:45"
+      "last_price": 565.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "3293.TWO",
@@ -421,8 +439,8 @@
         "sell": 1796260271.291067
       },
       "notifications_enabled": true,
-      "last_price": 808.0,
-      "last_checked": "21:45"
+      "last_price": 825.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "4576.TW",
@@ -439,8 +457,8 @@
         "sell": 1796348943.914686
       },
       "notifications_enabled": true,
-      "last_price": 238.5,
-      "last_checked": "21:45"
+      "last_price": 299.5,
+      "last_checked": "09:47"
     },
     {
       "symbol": "3711.TW",
@@ -457,8 +475,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": 497.0,
-      "last_checked": "21:45"
+      "last_price": 514.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "2383.TW",
@@ -475,8 +493,8 @@
         "buy": 1793849024.180486
       },
       "notifications_enabled": true,
-      "last_price": 3790.0,
-      "last_checked": "21:45"
+      "last_price": 3230.0,
+      "last_checked": "09:47"
     },
     {
       "symbol": "6274.TWO",
@@ -493,24 +511,8 @@
         "buy": 1796174176.5905035
       },
       "notifications_enabled": true,
-      "last_price": 567.0,
-      "last_checked": "21:45"
-    },
-    {
-      "symbol": "6235.TW",
-      "name": "華孚",
-      "buy_price": 22.8,
-      "buy_price_2": 18.8,
-      "sell_price": 26.8,
-      "sell_price_2": 45.5,
-      "notes": "緊盯 2027Q1~Q2 季報之「存銷比是否跌破 0.85 倍」 以及 「單季毛利率是否止跌回升至 25% 以上」。只要這兩個數字出現拐點，即便股價屆時在 23~25 元之間，也是比現在更安全的進場時機。",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 524.0,
+      "last_checked": "09:47"
     }
   ]
 }
