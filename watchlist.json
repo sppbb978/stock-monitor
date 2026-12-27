@@ -211,6 +211,22 @@
       "last_checked": "22:18"
     },
     {
+      "symbol": "6166.TW",
+      "name": "凌華",
+      "buy_price": 100.0,
+      "buy_price_2": 89.0,
+      "sell_price": 189.0,
+      "sell_price_2": 210.0,
+      "notes": "續抱觀察毛利率與存貨去化",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
+    },
+    {
       "symbol": "3005.TW",
       "name": "神基",
       "buy_price": 110,
@@ -561,22 +577,6 @@
       "notifications_enabled": true,
       "last_price": 519.0,
       "last_checked": "22:18"
-    },
-    {
-      "symbol": "6166.TW",
-      "name": "凌華",
-      "buy_price": 100.0,
-      "buy_price_2": 89.0,
-      "sell_price": 189.0,
-      "sell_price_2": 210.0,
-      "notes": "續抱觀察毛利率與存貨去化",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
     }
   ]
 }
