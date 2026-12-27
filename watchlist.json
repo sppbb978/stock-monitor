@@ -513,6 +513,22 @@
       "notifications_enabled": true,
       "last_price": 519.0,
       "last_checked": "19:35"
+    },
+    {
+      "symbol": "6197.TW",
+      "name": "佳必琪",
+      "buy_price": 180.0,
+      "buy_price_2": 169.4,
+      "sell_price": 252.0,
+      "sell_price_2": 320.0,
+      "notes": "",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
     }
   ]
 }
