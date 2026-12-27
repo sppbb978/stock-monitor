@@ -577,6 +577,22 @@
       "notifications_enabled": true,
       "last_price": 519.0,
       "last_checked": "22:18"
+    },
+    {
+      "symbol": "3088.TWO",
+      "name": "艾訊",
+      "buy_price": 90.0,
+      "buy_price_2": 71.0,
+      "sell_price": 161.0,
+      "sell_price_2": 161.0,
+      "notes": "觀望／分批等待",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
     }
   ]
 }
