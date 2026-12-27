@@ -179,6 +179,22 @@
       "last_checked": "21:53"
     },
     {
+      "symbol": "6515.TW",
+      "name": "穎崴",
+      "buy_price": 1638.0,
+      "buy_price_2": 1155.0,
+      "sell_price": 3800.0,
+      "sell_price_2": 4200.0,
+      "notes": "小額追蹤或分批控管部位為主，待 2027 Q1 法說確認 HyperSocket／SLT 放量與自製率進度後再決定是否加碼",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
+    },
+    {
       "symbol": "3005.TW",
       "name": "神基",
       "buy_price": 110,
@@ -531,13 +547,13 @@
       "last_checked": "21:53"
     },
     {
-      "symbol": "6515.TW",
-      "name": "穎崴",
-      "buy_price": 1638.0,
-      "buy_price_2": 1155.0,
-      "sell_price": 3800.0,
-      "sell_price_2": 4200.0,
-      "notes": "小額追蹤或分批控管部位為主，待 2027 Q1 法說確認 HyperSocket／SLT 放量與自製率進度後再決定是否加碼",
+      "symbol": "3023.TW",
+      "name": "信邦",
+      "buy_price": 283.0,
+      "buy_price_2": 233.0,
+      "sell_price": 300.0,
+      "sell_price_2": 333.0,
+      "notes": "操作建議：觀望 / 持有續抱但不追高",
       "status": "active",
       "buy_notified": false,
       "sell_notified": false,
