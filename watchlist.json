@@ -199,7 +199,7 @@
       "name": "信邦",
       "buy_price": 283.0,
       "buy_price_2": 233.0,
-      "sell_price": 300.0,
+      "sell_price": null,
       "sell_price_2": 333.0,
       "notes": "操作建議：觀望 / 持有續抱但不追高/機器人",
       "status": "active",
