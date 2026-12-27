@@ -195,6 +195,22 @@
       "last_checked": null
     },
     {
+      "symbol": "3023.TW",
+      "name": "信邦",
+      "buy_price": 283.0,
+      "buy_price_2": 233.0,
+      "sell_price": 300.0,
+      "sell_price_2": 333.0,
+      "notes": "操作建議：觀望 / 持有續抱但不追高/機器人",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
+    },
+    {
       "symbol": "3005.TW",
       "name": "神基",
       "buy_price": 110,
@@ -545,22 +561,6 @@
       "notifications_enabled": true,
       "last_price": 519.0,
       "last_checked": "21:53"
-    },
-    {
-      "symbol": "3023.TW",
-      "name": "信邦",
-      "buy_price": 283.0,
-      "buy_price_2": 233.0,
-      "sell_price": 300.0,
-      "sell_price_2": 333.0,
-      "notes": "操作建議：觀望 / 持有續抱但不追高",
-      "status": "active",
-      "buy_notified": false,
-      "sell_notified": false,
-      "last_alerts": {},
-      "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
     }
   ]
 }
