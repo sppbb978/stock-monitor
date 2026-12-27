@@ -1,4 +1,4 @@
 {
-  "monitoring_enabled": false,
+  "monitoring_enabled": true,
   "refresh_seconds": 60
 }
