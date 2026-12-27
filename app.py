@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 import time
@@ -14,7 +15,6 @@ import requests
 import streamlit as st
 import twstock
 import yfinance as yf
-from streamlit_autorefresh import st_autorefresh
 
 # 嘗試載入 ZoneInfo，若環境缺乏 tzdata 則回退至固定時區
 try:
@@ -291,15 +291,29 @@ def get_remote_watchlist() -> list[dict[str, Any]] | None:
         return None
 
 
-def sync_watchlist_to_github(stocks: list[dict[str, Any]]) -> tuple[bool, str]:
+def sync_watchlist_to_github(stocks: list[dict[str, Any]], force: bool = False) -> tuple[bool, str]:
     """將清單上傳至 GitHub，回報失敗原因供介面顯示。"""
     token, repo, branch = github_settings()
     if not token or not repo:
         return False, "尚未設定 GitHub Token 或 Repo。"
+
+    # 同一個失效 Token 在本次工作階段只嘗試一次；Token 更新後會自動恢復同步。
+    token_fingerprint = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    if st.session_state.get("github_auth_failed"):
+        if st.session_state.get("github_auth_failed_token") == token_fingerprint and not force:
+            return False, "GitHub Token 驗證失敗，已略過自動同步；更新 Token 後會自動恢復。"
+        if st.session_state.get("github_auth_failed_token") != token_fingerprint:
+            st.session_state.pop("github_auth_failed", None)
+            st.session_state.pop("github_auth_failed_token", None)
+
     try:
         url = f"https://api.github.com/repos/{repo}/contents/{GITHUB_WATCHLIST_PATH}"
         headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
         current = requests.get(url, headers=headers, params={"ref": branch}, timeout=15)
+        if current.status_code == 401:
+            st.session_state["github_auth_failed"] = True
+            st.session_state["github_auth_failed_token"] = token_fingerprint
+            return False, "GitHub 拒絕了 Token（401 Bad credentials）。已停止自動同步；更新 Token 後會自動恢復。"
         sha = current.json().get("sha") if current.ok else None
         if not current.ok and current.status_code != 404:
             current.raise_for_status()
@@ -314,6 +328,10 @@ def sync_watchlist_to_github(stocks: list[dict[str, Any]]) -> tuple[bool, str]:
         if sha:
             payload["sha"] = sha
         response = requests.put(url, headers=headers, json=payload, timeout=15)
+        if response.status_code == 401:
+            st.session_state["github_auth_failed"] = True
+            st.session_state["github_auth_failed_token"] = token_fingerprint
+            return False, "GitHub 拒絕了 Token（401 Bad credentials）。已停止自動同步；更新 Token 後會自動恢復。"
         response.raise_for_status()
         return True, ""
     except requests.HTTPError as error:
@@ -429,7 +447,7 @@ def apply_table_action(stocks: list[dict[str, Any]], symbol: str, action: str) -
     if changed:
         sort_watchlist_by_status(stocks)
         save_watchlist(stocks)
-        st.rerun()
+        st.rerun(scope="fragment")
 
 
 def taiwan_yfinance_symbol(stock_code: str) -> str:
@@ -482,14 +500,15 @@ def get_stock_name(symbol: str) -> str:
         return symbol
 
 
-def fetch_latest_prices(symbols: list[str]) -> dict[str, float]:
+@st.cache_data(ttl=45, show_spinner=False)
+def fetch_latest_prices(symbols: tuple[str, ...]) -> dict[str, float]:
     """批次拉取多檔股票最新價格 (修復 FastInfo 物件屬性讀取)。"""
     if not symbols:
         return {}
 
     prices: dict[str, float] = {}
     try:
-        data = yf.download(tickers=symbols, period="1d", interval="1m", progress=False)
+        data = yf.download(tickers=list(symbols), period="1d", interval="1m", progress=False)
 
         if not data.empty and "Close" in data:
             close_data = data["Close"]
@@ -611,7 +630,7 @@ def run_monitor(stocks: list[dict[str, Any]], config: dict[str, Any]) -> list[st
     # 暫停與庫藏股票仍更新報價；庫藏股票不參與到價通知。
     active_symbols = [str(s.get("symbol", "")).upper() for s in stocks if s.get("symbol")]
 
-    fetched_prices = fetch_latest_prices(active_symbols)
+    fetched_prices = fetch_latest_prices(tuple(active_symbols))
 
     for stock in stocks:
         symbol = str(stock.get("symbol", "")).upper()
@@ -877,7 +896,7 @@ with st.sidebar:
                 except requests.RequestException as error:
                     st.error(f"GitHub 連線失敗：{error}")
             if st.button("🔄 手動上傳目前清單至 GitHub", use_container_width=True):
-                ok, error = sync_watchlist_to_github(stocks)
+                ok, error = sync_watchlist_to_github(stocks, force=True)
                 st.session_state.github_last_sync_error = "" if ok else error
                 if ok:
                     st.success("監控清單已上傳至 GitHub。")
@@ -968,139 +987,78 @@ if monitoring != bool(config.get("monitoring_enabled", False)):
     save_json(CONFIG_FILE, config)
     sync_monitoring_enabled_to_github(monitoring)
 
-st.subheader("監控清單")
-if not stocks:
-    st.info("尚未加入任何股票。")
-else:
+@st.fragment(run_every=timedelta(seconds=refresh_seconds) if monitoring else None)
+def render_monitoring_section(watchlist: list[dict[str, Any]], settings: dict[str, Any]) -> None:
+    """只重繪監控區，避免定時報價檢查觸發整頁 rerun。"""
+    st.subheader("監控清單")
+    if not watchlist:
+        st.info("尚未加入任何股票。")
+        return
+
     save_refresh = st.button("💾 儲存/重新整理", type="primary")
-
     if monitoring or save_refresh:
-        if monitoring:
-            st_autorefresh(interval=refresh_seconds * 1_000, key="stock_monitor_refresh")
-        monitor_messages = run_monitor(stocks, config)
-
+        monitor_messages = run_monitor(watchlist, settings)
         log_column, sort_column = st.columns([2.2, 1.3], gap="small")
         with log_column:
             with st.expander("🔍 即時檢查日誌", expanded=False):
                 for msg in monitor_messages:
                     st.write(msg)
         with sort_column:
-            sort_mode = st.radio(
-                "排序",
-                ["手動排序", "依代碼排序"],
-                horizontal=True,
-                label_visibility="collapsed",
-            )
+            sort_mode = st.radio("排序", ["手動排序", "依代碼排序"], horizontal=True, label_visibility="collapsed")
     else:
         st.caption("監控目前已停止；可按「💾 儲存/重新整理」手動刷新報價。")
         sort_mode = st.radio("排序", ["手動排序", "依代碼排序"], horizontal=True, label_visibility="collapsed")
 
-    watchlist_changed = False
-
-    # 名稱欄預留五個中文字；買賣價欄只保留標題所需寬度，其餘給備註欄。
     column_widths = [0.46, 0.68, 0.88, 0.88, 0.88, 0.88, 0.56, 0.50, 2.02, 2.05]
     header = st.columns(column_widths, gap="small")
-    header[0].markdown("**股票代碼**")
-    header[1].markdown("**股票名稱**")
-    header[2].markdown("<span style='color:#00c853; font-weight:bold;'>第 1 批買入</span>", unsafe_allow_html=True)
-    header[3].markdown("<span style='color:#00c853; font-weight:bold;'>第 2 批買入</span>", unsafe_allow_html=True)
-    header[4].markdown("<span style='color:#ff5252; font-weight:bold;'>第 1 批賣出</span>", unsafe_allow_html=True)
-    header[5].markdown("<span style='color:#ff5252; font-weight:bold;'>第 2 批賣出</span>", unsafe_allow_html=True)
-    header[6].markdown("**最新價格**")
-    header[7].markdown("**最後檢查**")
-    header[8].markdown("**決策思維／進出場備註**")
-    header[9].markdown("**操作**")
+    titles = ("**股票代碼**", "**股票名稱**", "<span style='color:#00c853; font-weight:bold;'>第 1 批買入</span>", "<span style='color:#00c853; font-weight:bold;'>第 2 批買入</span>", "<span style='color:#ff5252; font-weight:bold;'>第 1 批賣出</span>", "<span style='color:#ff5252; font-weight:bold;'>第 2 批賣出</span>", "**最新價格**", "**最後檢查**", "**決策思維／進出場備註**", "**操作**")
+    for column, title in zip(header, titles):
+        column.markdown(title, unsafe_allow_html=True)
 
-    active_items = [(index, stock) for index, stock in enumerate(stocks) if stock.get("status", "active") in ("active", "paused")]
-    if sort_mode == "依代碼排序":
-        active_items.sort(key=lambda item: (item[1].get("status") == "paused", str(item[1].get("symbol", ""))))
-
-    def render_stock_row(index: int, stock: dict[str, Any]) -> bool:
-        """顯示股票設定；暫停與庫藏股票仍更新報價，但不發送到價通知。"""
+    def render_stock_row(stock: dict[str, Any]) -> bool:
         row_changed = False
         columns = st.columns(column_widths, gap="small")
         symbol = str(stock.get("symbol", "-"))
         columns[0].write(display_stock_symbol(symbol))
-
-        name = stock.get("name")
-        if not name:
-            name = get_stock_name(symbol)
-            stock["name"] = name
+        name = stock.get("name") or get_stock_name(symbol)
+        stock["name"] = name
         columns[1].write(name)
 
         current_buy = float(stock.get("buy_price") or 0.0)
         current_buy_2 = float(stock.get("buy_price_2") or 0.0)
         current_sell = float(stock.get("sell_price") or 0.0)
         current_sell_2 = float(stock.get("sell_price_2") or 0.0)
-        current_notes = str(stock.get("notes", ""))
-
-        new_buy = columns[2].number_input(
-            "第 1 批買入價",
-            min_value=0.0,
-            value=current_buy,
-            step=0.01,
-            label_visibility="collapsed",
-            key=f"buy_price_{symbol}",
+        new_prices = (
+            columns[2].number_input("第 1 批買入價", min_value=0.0, value=current_buy, step=0.01, label_visibility="collapsed", key=f"buy_price_{symbol}"),
+            columns[3].number_input("第 2 批買入價", min_value=0.0, value=current_buy_2, step=0.01, label_visibility="collapsed", key=f"buy_price_2_{symbol}"),
+            columns[4].number_input("第 1 批賣出價", min_value=0.0, value=current_sell, step=0.01, label_visibility="collapsed", key=f"sell_price_{symbol}"),
+            columns[5].number_input("第 2 批賣出價", min_value=0.0, value=current_sell_2, step=0.01, label_visibility="collapsed", key=f"sell_price_2_{symbol}"),
         )
-        new_buy_2 = columns[3].number_input(
-            "第 2 批買入價",
-            min_value=0.0,
-            value=current_buy_2,
-            step=0.01,
-            label_visibility="collapsed",
-            key=f"buy_price_2_{symbol}",
-        )
-        new_sell = columns[4].number_input(
-            "第 1 批賣出價",
-            min_value=0.0,
-            value=current_sell,
-            step=0.01,
-            label_visibility="collapsed",
-            key=f"sell_price_{symbol}",
-        )
-        new_sell_2 = columns[5].number_input("第 2 批賣出價", min_value=0.0, value=current_sell_2, step=0.01,
-                                              label_visibility="collapsed", key=f"sell_price_2_{symbol}")
         price = stock.get("last_price")
         price_markup = "-"
         if price is not None:
             numeric_price = float(price)
-            # 以觸價條件判斷目標批次；若同時符合多個價位，顯示最接近現價的目標。
             triggered = []
-            if current_buy > 0 and numeric_price <= current_buy:
-                triggered.append((abs(numeric_price - current_buy), "price-buy-1"))
-            if current_buy_2 > 0 and numeric_price <= current_buy_2:
-                triggered.append((abs(numeric_price - current_buy_2), "price-buy-2"))
-            if current_sell > 0 and numeric_price >= current_sell:
-                triggered.append((abs(numeric_price - current_sell), "price-sell-1"))
-            if current_sell_2 > 0 and numeric_price >= current_sell_2:
-                triggered.append((abs(numeric_price - current_sell_2), "price-sell-2"))
+            for target, css_class in ((current_buy, "price-buy-1"), (current_buy_2, "price-buy-2")):
+                if target > 0 and numeric_price <= target:
+                    triggered.append((abs(numeric_price - target), css_class))
+            for target, css_class in ((current_sell, "price-sell-1"), (current_sell_2, "price-sell-2")):
+                if target > 0 and numeric_price >= target:
+                    triggered.append((abs(numeric_price - target), css_class))
             css_class = min(triggered, key=lambda item: item[0])[1] if triggered else ""
             price_markup = f"<span class='{css_class}'>{numeric_price:,.2f}</span>" if css_class else f"{numeric_price:,.2f}"
         columns[6].markdown(price_markup, unsafe_allow_html=True)
         checked_at = str(stock.get("last_checked", "尚未檢查"))
-        # 相容舊資料的「月-日 時:分:秒」格式；畫面一律只顯示時:分。
         time_match = re.search(r"(\d{1,2}:\d{2})(?::\d{2})?", checked_at)
         columns[7].write(time_match.group(1) if time_match else checked_at)
-        new_notes = columns[8].text_input(
-            "決策思維／進出場備註",
-            value=current_notes,
-            label_visibility="collapsed",
-            key=f"notes_{symbol}",
-            placeholder="例：突破後分批進場",
-        )
+        new_notes = columns[8].text_input("決策思維／進出場備註", value=str(stock.get("notes", "")), label_visibility="collapsed", key=f"notes_{symbol}", placeholder="例：突破後分批進場")
 
-        for field, alert_type, new_price in (
-            ("buy_price", "buy", new_buy), ("buy_price_2", "buy_2", new_buy_2),
-            ("sell_price", "sell", new_sell),
-            ("sell_price_2", "sell_2", new_sell_2),
-        ):
+        for field, alert_type, new_price in zip(("buy_price", "buy_price_2", "sell_price", "sell_price_2"), ("buy", "buy_2", "sell", "sell_2"), new_prices):
             normalized_price = None if new_price <= 0 else round(float(new_price), 4)
             if stock.get(field) != normalized_price:
                 stock[field] = normalized_price
-                if alert_type:
-                    reset_notification_state(stock, alert_type)
+                reset_notification_state(stock, alert_type)
                 row_changed = True
-
         if stock.get("notes", "") != new_notes.strip():
             stock["notes"] = new_notes.strip()
             row_changed = True
@@ -1109,34 +1067,37 @@ else:
         action_columns = columns[9].columns(5, gap="small")
         status_label = "移出庫藏" if status == "archived" else ("🔕" if status == "paused" else "🔔")
         status_help = "移回監控清單並啟用通知" if status == "archived" else ("恢復 LINE 到價通知" if status == "paused" else "暫停 LINE 通知並移到清單底部")
-        action = "unarchive" if status == "archived" else "toggle"
         if action_columns[0].button(status_label, key=f"status_{symbol}", help=status_help, use_container_width=True):
-            apply_table_action(stocks, symbol.upper(), action)
-        if status != "archived":
-            if action_columns[1].button("庫藏", key=f"archive_{symbol}", help="移至庫藏區；繼續更新價格，不發送通知", use_container_width=True):
-                apply_table_action(stocks, symbol.upper(), "archive")
+            apply_table_action(watchlist, symbol.upper(), "unarchive" if status == "archived" else "toggle")
+        if status != "archived" and action_columns[1].button("庫藏", key=f"archive_{symbol}", help="移至庫藏區；繼續更新價格，不發送通知", use_container_width=True):
+            apply_table_action(watchlist, symbol.upper(), "archive")
         if action_columns[2].button("刪除", key=f"delete_{symbol}", use_container_width=True):
-            apply_table_action(stocks, symbol.upper(), "delete")
+            apply_table_action(watchlist, symbol.upper(), "delete")
         if action_columns[3].button("↑", key=f"move_up_{symbol}", help="在同狀態清單中上移", use_container_width=True):
-            apply_table_action(stocks, symbol.upper(), "up")
+            apply_table_action(watchlist, symbol.upper(), "up")
         if action_columns[4].button("↓", key=f"move_down_{symbol}", help="在同狀態清單中下移", use_container_width=True):
-            apply_table_action(stocks, symbol.upper(), "down")
+            apply_table_action(watchlist, symbol.upper(), "down")
         return row_changed
 
+    active_items = [stock for stock in watchlist if stock.get("status", "active") in ("active", "paused")]
+    if sort_mode == "依代碼排序":
+        active_items.sort(key=lambda stock: (stock.get("status") == "paused", str(stock.get("symbol", ""))))
+    watchlist_changed = False
     paused_divider_shown = False
-    for index, stock in active_items:
+    for stock in active_items:
         if stock.get("status", "active") == "paused" and not paused_divider_shown:
             st.divider()
             paused_divider_shown = True
-        watchlist_changed = render_stock_row(index, stock) or watchlist_changed
-
-    archived_items = [(index, stock) for index, stock in enumerate(stocks) if stock.get("status") == "archived"]
+        watchlist_changed = render_stock_row(stock) or watchlist_changed
+    archived_items = [stock for stock in watchlist if stock.get("status") == "archived"]
     if archived_items:
         with st.expander(f"📦 庫藏區（{len(archived_items)}）", expanded=False):
-            for index, stock in archived_items:
-                watchlist_changed = render_stock_row(index, stock) or watchlist_changed
-
+            for stock in archived_items:
+                watchlist_changed = render_stock_row(stock) or watchlist_changed
     if watchlist_changed:
-        save_watchlist(stocks)
+        save_watchlist(watchlist)
         st.success("監控清單已儲存。")
-        st.rerun()
+        st.rerun(scope="fragment")
+
+
+render_monitoring_section(stocks, config)
