@@ -14,7 +14,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 24.350000381469727,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "8916.TWO",
@@ -30,7 +30,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 38.349998474121094,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6570.TWO",
@@ -46,7 +46,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 45.79999923706055,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6491.TW",
@@ -62,7 +62,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 379.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "4958.TW",
@@ -78,7 +78,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 263.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "1513.TW",
@@ -94,7 +94,7 @@
       "last_alerts": {},
       "notifications_enabled": false,
       "last_price": 140.5,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "8109.TWO",
@@ -112,7 +112,7 @@
       },
       "notifications_enabled": true,
       "last_price": 127.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "2327.TW",
@@ -128,7 +128,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 325.5,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "2313.TW",
@@ -144,7 +144,7 @@
       "last_alerts": {},
       "notifications_enabled": false,
       "last_price": 179.5,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "4763.TW",
@@ -160,7 +160,7 @@
       "last_alerts": {},
       "notifications_enabled": false,
       "last_price": 34.849998474121094,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6197.TW",
@@ -176,7 +176,7 @@
       "last_alerts": {},
       "notifications_enabled": false,
       "last_price": 193.5,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6515.TW",
@@ -191,8 +191,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 2635.0,
+      "last_checked": "22:18"
     },
     {
       "symbol": "3023.TW",
@@ -207,8 +207,8 @@
       "sell_notified": false,
       "last_alerts": {},
       "notifications_enabled": false,
-      "last_price": null,
-      "last_checked": null
+      "last_price": 310.0,
+      "last_checked": "22:18"
     },
     {
       "symbol": "3005.TW",
@@ -226,7 +226,7 @@
       },
       "notifications_enabled": true,
       "last_price": 124.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "2308.TW",
@@ -244,7 +244,7 @@
       },
       "notifications_enabled": true,
       "last_price": 1045.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "4129.TWO",
@@ -262,7 +262,7 @@
       },
       "notifications_enabled": true,
       "last_price": 70.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "3211.TWO",
@@ -278,7 +278,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 149.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "1795.TW",
@@ -296,7 +296,7 @@
       },
       "notifications_enabled": true,
       "last_price": 184.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6804.TWO",
@@ -314,7 +314,7 @@
       },
       "notifications_enabled": true,
       "last_price": 15.100000381469727,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "9802.TW",
@@ -332,7 +332,7 @@
       },
       "notifications_enabled": true,
       "last_price": 68.80000305175781,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6245.TWO",
@@ -348,7 +348,7 @@
       "last_alerts": {},
       "notifications_enabled": true,
       "last_price": 148.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "8042.TWO",
@@ -366,7 +366,7 @@
       },
       "notifications_enabled": true,
       "last_price": 69.4000015258789,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "2368.TW",
@@ -384,7 +384,7 @@
       },
       "notifications_enabled": true,
       "last_price": 616.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "2729.TWO",
@@ -400,7 +400,7 @@
       "last_alerts": {},
       "notifications_enabled": false,
       "last_price": 124.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "9939.TW",
@@ -418,7 +418,7 @@
       },
       "notifications_enabled": true,
       "last_price": 138.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6235.TW",
@@ -434,7 +434,7 @@
       "last_alerts": {},
       "notifications_enabled": false,
       "last_price": 27.899999618530273,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "8046.TW",
@@ -452,7 +452,7 @@
       },
       "notifications_enabled": true,
       "last_price": 460.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "3037.TW",
@@ -470,7 +470,7 @@
       },
       "notifications_enabled": true,
       "last_price": 563.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "3293.TWO",
@@ -488,7 +488,7 @@
       },
       "notifications_enabled": true,
       "last_price": 801.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "4576.TW",
@@ -506,7 +506,7 @@
       },
       "notifications_enabled": true,
       "last_price": 292.5,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "3711.TW",
@@ -524,7 +524,7 @@
       },
       "notifications_enabled": true,
       "last_price": 509.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "2383.TW",
@@ -542,7 +542,7 @@
       },
       "notifications_enabled": true,
       "last_price": 3280.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
     },
     {
       "symbol": "6274.TWO",
@@ -560,7 +560,23 @@
       },
       "notifications_enabled": true,
       "last_price": 519.0,
-      "last_checked": "21:53"
+      "last_checked": "22:18"
+    },
+    {
+      "symbol": "6166.TW",
+      "name": "凌華",
+      "buy_price": 100.0,
+      "buy_price_2": 89.0,
+      "sell_price": 189.0,
+      "sell_price_2": 210.0,
+      "notes": "續抱觀察毛利率與存貨去化",
+      "status": "active",
+      "buy_notified": false,
+      "sell_notified": false,
+      "last_alerts": {},
+      "notifications_enabled": false,
+      "last_price": null,
+      "last_checked": null
     }
   ]
 }
